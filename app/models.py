@@ -2,14 +2,6 @@ from pydantic import BaseModel, field_validator, Field
 from typing import Optional, List
 from datetime import datetime, timezone
 
-
-
-#this class helps with json parsing and gives us a batch object
-class Batch(BaseModel):
-    token: str
-    events: List[Event] = Field(min_length=1)
-
-
 #this class will automatically throw errors for any missing required fields or type mismatches
 class Event(BaseModel):
     org_id: str
@@ -44,3 +36,9 @@ class Event(BaseModel):
     @classmethod
     def lower_subject_user(cls, value = str):
         return value.lower()
+    
+    
+#this class helps with json parsing and gives us a batch object
+class Batch(BaseModel):
+    token: str
+    events: List[Event] = Field(min_length=1)
