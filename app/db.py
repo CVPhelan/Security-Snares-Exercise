@@ -21,7 +21,7 @@ def create_events_table():
         parent_process_id Nullable(UInt32),
         hashes Nullable(Array(String))
     )
-    ENGINE = MergeTree(event_id)
+    ENGINE = MergeTree()
     ORDER BY (org_id, time_created, event_id)
     PARTITION BY org_id;
     """)
@@ -31,8 +31,12 @@ def create_dedup_table():
     CREATE TABLE IF NOT EXISTS existing_IDs
     (
         org_id String,
-        event_id String,
+        event_id String
     )
     ENGINE = MergeTree()
     ORDER BY (org_id, event_id);
     """)
+
+create_events_table()
+create_dedup_table()
+print("Tables created (or already existed)")
