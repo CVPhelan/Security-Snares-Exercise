@@ -57,7 +57,10 @@ def post_batch(batch):
         headers={"Authorization": f"Bearer {batch['token']}"}
     )
     print(f"Status code: {response.status_code}")
-    print(response.json())
+    try:
+        print(response.json())
+    except Exception:
+        print("Response content (not JSON):", response.text)
     return response
 
 if __name__ == "__main__":
