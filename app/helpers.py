@@ -1,5 +1,5 @@
 from fastapi import Depends, APIRouter, HTTPException
-from app.models import Batch, Event
+from models import Batch, Event
 from typing import List
 from pydantic import ValidationError
 from clickhouse_driver import Client 
