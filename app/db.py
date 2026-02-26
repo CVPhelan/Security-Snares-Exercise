@@ -36,7 +36,3 @@ def create_dedup_table():
     ENGINE = MergeTree()
     ORDER BY (org_id, event_id);
     """)
-
-create_events_table()
-create_dedup_table()
-print("Tables created (or already existed)")
