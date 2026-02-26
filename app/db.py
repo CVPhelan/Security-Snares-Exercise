@@ -23,7 +23,7 @@ def create_events_table():
         parent_image Nullable(String),
         process_id Nullable(UInt32),
         parent_process_id Nullable(UInt32),
-        hashes Nullable(Array(String))
+        hashes (Array(String))
     )
     ENGINE = MergeTree()
     ORDER BY (org_id, time_created, event_id)
