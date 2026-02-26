@@ -4,6 +4,7 @@ from typing import List
 from pydantic import ValidationError
 from clickhouse_driver import Client 
 from helpers import verify_batch, dedup_events
+from main import METRICS
 
 router = APIRouter()
 client = Client(host="clickhouse")
@@ -60,12 +61,12 @@ def ingest_batch(data: tuple = Depends(verify_batch)):
     if unique_events:
         insert_data = [
             (
-                e.org_id, e.event_id, e.agent_id, e.time_created,
-                e.computer, e.process_name, e.image, e.command_line,
-                e.subject_user_name, e.parent_process_name, e.parent_image,
-                e.process_id, e.parent_process_id, e.hashes
+                event.org_id, event.event_id, event.agent_id, event.time_created,
+                event.computer, event.process_name, event.image, event.command_line,
+                event.subject_user_name, event.parent_process_name, event.parent_image,
+                event.process_id, event.parent_process_id, event.hashes
             )
-            for e in unique_events
+            for event in unique_events
         ]
 
         client.execute(
@@ -86,15 +87,15 @@ def ingest_batch(data: tuple = Depends(verify_batch)):
             dedup_data
         )
 
+    tenant_metrics = METRICS.setdefault(token_org, {"events_accepted": 0, "events_rejected": 0, "events_deduplicated": 0})
+    tenant_metrics["events_accepted"] += len(unique_events)
+    tenant_metrics["events_rejected"] += rejected
+    tenant_metrics["events_deduplicated"] += len(validated_events) - len(unique_events)
+
     # response (accepted, rejected, errors)
     return {
-        "accepted": accepted,
+        "accepted": len(unique_events),
         "rejected": rejected,
         "errors": errors
     }
-    
-
-
-
-
 
