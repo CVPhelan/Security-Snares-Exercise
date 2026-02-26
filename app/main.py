@@ -1,13 +1,14 @@
 from fastapi import FastAPI
 from endpoints import router
 import time
+from metrics import METRICS
 
 app = FastAPI()
 
 app.include_router(router)
 
 START_TIME = time.time()
-METRICS = {}
+
 
 @app.get("/v1/health")
 def health():

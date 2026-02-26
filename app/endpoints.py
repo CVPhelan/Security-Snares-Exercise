@@ -4,7 +4,7 @@ from typing import List
 from pydantic import ValidationError
 from clickhouse_driver import Client 
 from helpers import verify_batch, dedup_events
-from main import METRICS
+from metrics import METRICS
 
 router = APIRouter()
 client = Client(host="clickhouse")
