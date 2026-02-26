@@ -12,6 +12,7 @@ services:
     environment:
       CLICKHOUSE_USER: default
       CLICKHOUSE_PASSWORD: mypassword
+      CLICKHOUSE_DB: events
     ports: 
       - "9000:9000"   # client port
       - "8123:8123"   # HTTP local testing

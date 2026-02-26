@@ -37,7 +37,7 @@ def dedup_events(validated_events: list):
 
     query = """
         SELECT org_id, event_id
-        FROM dedup_table
+        FROM existing_IDs
         WHERE (org_id, event_id) IN %(keys)s
     """
 

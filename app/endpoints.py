@@ -7,7 +7,11 @@ from helpers import verify_batch, dedup_events
 from metrics import METRICS
 
 router = APIRouter()
-client = Client(host="clickhouse")
+client = Client(
+    host="clickhouse",
+    user="default",
+    password="mypassword"
+)
 
 # POST
 # ingest json of events batch
@@ -83,7 +87,7 @@ def ingest_batch(data: tuple = Depends(verify_batch)):
 
         dedup_data = [(event.org_id, event.event_id) for event in unique_events]
         client.execute(
-            "INSERT INTO dedup_table (org_id, event_id) VALUES",
+            "INSERT INTO existing_IDs (org_id, event_id) VALUES",
             dedup_data
         )
 
