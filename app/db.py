@@ -25,9 +25,9 @@ def create_events_table():
         parent_process_id Nullable(UInt32),
         hashes (Array(String))
     )
-    ENGINE = MergeTree()
-    ORDER BY (org_id, time_created, event_id)
-    PARTITION BY org_id;
+    ENGINE = MergeTree
+    PARTITION BY org_id
+    ORDER BY (org_id, time_created, event_id);
     """)
 
 def create_dedup_table():
@@ -37,6 +37,6 @@ def create_dedup_table():
         org_id String,
         event_id String
     )
-    ENGINE = MergeTree()
+    ENGINE = MergeTree
     ORDER BY (org_id, event_id);
     """)
