@@ -4,7 +4,11 @@ from typing import List
 from pydantic import ValidationError
 from clickhouse_driver import Client 
 
-client = Client(host="clickhouse")
+client = Client(
+    host="clickhouse",
+    user="default",
+    password="mypassword"
+)
 
 #hardcode auth tokens
 #use a dict so you can easily associate and validate org IDs to tokens
