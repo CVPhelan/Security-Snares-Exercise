@@ -21,7 +21,8 @@ def verify_batch(batch: Batch):
         raise HTTPException(status_code=401, detail="Invalid token")
     if len(batch.events) > 500:
         raise HTTPException(status_code=413, detail="Max batch size is 500 events")
-    return batch
+    token_org = VALID_TOKEN_MAP[batch.token]
+    return batch, token_org
 
 
 def dedup_events(validated_events: list):
