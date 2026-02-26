@@ -1,6 +1,10 @@
 from clickhouse_driver import Client
 
-client = Client(host="clickhouse")
+client = Client(
+    host="clickhouse",
+    user="default",
+    password="mypassword"
+)
 
 def create_events_table():
     client.execute("""
